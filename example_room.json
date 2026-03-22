@@ -1,0 +1,60 @@
+{
+  "_comment": [
+    "Example grid room file for the GridBuilder plugin.",
+    "Place .json files in your grid data directory (configured via",
+    "plugins.gridbuilder.dataDir). Organize into subfolders by area —",
+    "folder names become area labels (snake_case -> Title Case).",
+    "",
+    "Required fields:",
+    "  key          - Unique room name (used for matching and display)",
+    "  desc         - Room description (supports Evennia |r color codes,",
+    "                 <center> tags, \\n newlines, and \\t tabs)",
+    "",
+    "Optional fields:",
+    "  area          - Override the area name (default: derived from folder)",
+    "  display_name  - Shorter name shown in exit labels",
+    "  unfindable    - If true, room gets the 'dark' flag (+where hides it)",
+    "",
+    "Exit types (each is an array of exit objects):",
+    "  locations    - Named places (e.g. 'Tavern', 'Temple')",
+    "  directions   - Cardinal directions (N, S, E, W, NE, etc.)",
+    "  exits        - Other exits (e.g. 'Out', 'Climb Rope')",
+    "",
+    "Each exit object:",
+    "  key          - The alias players type to use the exit",
+    "  destination  - The 'key' of the destination room",
+    "  hidden       - (optional) object with criteria to hide the exit",
+    "",
+    "The room displays in-game as:",
+    "  DestinationName <ALIAS>",
+    "",
+    "Example folder structure:",
+    "  data/grid/",
+    "    town_square/",
+    "      town_square.json",
+    "      tavern.json",
+    "      temple.json",
+    "    wilderness/",
+    "      forest_path.json",
+    "      river_crossing.json"
+  ],
+
+  "key": "Town Square",
+  "area": "Town",
+  "desc": "\tThe town square bustles with activity. A weathered stone fountain\nstands at the center, surrounded by merchant stalls and benches.\n\tTo the north, a wooden sign marks the entrance to the local tavern.\nA narrow alley leads east toward the temple district.",
+
+  "locations": [
+    { "key": "Tavern", "destination": "The Rusty Tankard" },
+    { "key": "Temple", "destination": "Temple of the Dawn" }
+  ],
+
+  "directions": [
+    { "key": "E", "destination": "Market Street" },
+    { "key": "W", "destination": "City Gate" }
+  ],
+
+  "exits": [
+    { "key": "Alley", "destination": "Dark Alley" },
+    { "key": "Secret Door", "destination": "Hidden Chamber", "hidden": { "flag": "approved" } }
+  ]
+}
